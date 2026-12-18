@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login · Classroom Management</title>
+  <meta name="description" content="Log in to the Classroom Management campus portal.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+<!-- auth.js reads ?role=student|teacher|admin|worker and adapts this one page. -->
+<body class="public-page" data-page="login">
+  <a class="skip-link" href="#login-form">Skip to login form</a>
+
+  <header class="public-header">
+    <div class="public-header-inner">
+      <span class="brand-mark" aria-hidden="true">CM</span>
+      <div>
+        <p class="brand-name">Classroom Management</p>
+        <p class="brand-sub">Integrated Campus Classroom &amp; Maintenance Management System</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main login-main">
+    <p><a class="back-link" href="index.html">← Back to role selection</a></p>
+
+    <div class="login-card card">
+      <h1 id="login-title">Login</h1>
+      <p id="login-subtitle" class="muted"></p>
+
+      <p id="login-message" class="alert alert--info" role="alert" aria-live="assertive" hidden></p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label id="login-id-label" for="login-id">ID</label>
+          <input id="login-id" name="id" type="text" autocapitalize="characters" spellcheck="false"
+                 aria-describedby="login-id-hint login-id-error" required>
+          <p id="login-id-hint" class="hint"></p>
+          <p id="login-id-error" class="error" hidden></p>
+        </div>
+
+        <div class="field" id="password-group">
+          <label for="login-password">Password</label>
+          <div class="input-with-button">
+            <input id="login-password" name="password" type="password" autocomplete="current-password"
+                   aria-describedby="login-password-error" required>
+            <button id="toggle-password" type="button" class="btn btn-secondary" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <p id="login-password-error" class="error" hidden></p>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+      </form>
+    </div>
+
+    <aside id="demo-accounts" class="card demo-card" aria-labelledby="demo-title" hidden>
+      <h2 id="demo-title"><span class="demo-tag">DEMO ONLY</span> Sample logins</h2>
+      <p class="muted">These accounts exist only in the demo data (js/api.js). Real logins will be checked by the college server.</p>
+      <ul id="demo-accounts-list" class="demo-list"></ul>
+    </aside>
+  </main>
+
+  <footer class="public-footer">
+    <p>Frontend demonstration prototype. You stay logged in on this device until you log out.</p>
+  </footer>
+</body>
+</html>

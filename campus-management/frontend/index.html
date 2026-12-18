@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classroom Management · Integrated Campus Classroom &amp; Maintenance Management System</title>
+  <meta name="description" content="Campus portal for classroom availability, classroom requests and maintenance reports.">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/api.js"></script>
+  <script defer src="js/auth.js"></script>
+</head>
+<body class="public-page" data-page="landing">
+  <a class="skip-link" href="#roles">Skip to role selection</a>
+
+  <header class="public-header">
+    <div class="public-header-inner">
+      <span class="brand-mark" aria-hidden="true">CM</span>
+      <div>
+        <p class="brand-name">Classroom Management</p>
+        <p class="brand-sub">Integrated Campus Classroom &amp; Maintenance Management System</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="public-main">
+    <section class="landing-intro" aria-labelledby="landing-title">
+      <h1 id="landing-title">Welcome to the campus portal</h1>
+      <p class="lead">Check classroom availability, request rooms and report maintenance problems for Building A and Building B.</p>
+      <p class="demo-tag" role="note">Demo prototype · sample data only</p>
+    </section>
+
+    <div id="resume-session" class="alert alert--info resume-box" hidden>
+      <p id="resume-text"></p>
+      <div class="btn-row">
+        <a id="resume-continue" class="btn btn-primary" href="#">Continue to my page</a>
+        <button id="resume-logout" type="button" class="btn btn-secondary">Log out</button>
+      </div>
+    </div>
+    <p id="landing-status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <section id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">Choose how you want to log in</h2>
+      <ul class="role-grid">
+        <li>
+          <a class="role-card" data-role="student" href="login.html?role=student">
+            <span class="role-icon" aria-hidden="true">S</span>
+            <span class="role-name">Student</span>
+            <span class="role-desc">View your timetable, find free classrooms and report issues.</span>
+            <span class="role-go" aria-hidden="true">Log in with Register ID →</span>
+          </a>
+        </li>
+        <li>
+          <a class="role-card" data-role="teacher" href="login.html?role=teacher">
+            <span class="role-icon" aria-hidden="true">T</span>
+            <span class="role-name">Teacher</span>
+            <span class="role-desc">Request a classroom for extra classes and report issues.</span>
+            <span class="role-go" aria-hidden="true">Log in with Teacher ID →</span>
+          </a>
+        </li>
+        <li>
+          <a class="role-card" data-role="admin" href="login.html?role=admin">
+            <span class="role-icon" aria-hidden="true">A</span>
+            <span class="role-name">Admin</span>
+            <span class="role-desc">Allocate rooms, view the floor plan and manage maintenance.</span>
+            <span class="role-go" aria-hidden="true">Log in with Admin ID →</span>
+          </a>
+        </li>
+        <li>
+          <a class="role-card" data-role="worker" href="login.html?role=worker">
+            <span class="role-icon" aria-hidden="true">W</span>
+            <span class="role-name">Worker</span>
+            <span class="role-desc">See repair and cleaning jobs and mark them finished.</span>
+            <span class="role-go" aria-hidden="true">Log in with phone number →</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="landing-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">About the campus</h2>
+      <ul class="fact-list">
+        <li><strong>Building A</strong> IT and AIDS departments</li>
+        <li><strong>Building B</strong> ECE and CSE departments</li>
+        <li><strong>3 floors each</strong> Ground, First and Second</li>
+        <li><strong>8 periods a day</strong> 08:30 to 16:00, 45 minutes each</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="public-footer">
+    <p>Frontend demonstration prototype. Data is stored in this browser only.</p>
+  </footer>
+</body>
+</html>
